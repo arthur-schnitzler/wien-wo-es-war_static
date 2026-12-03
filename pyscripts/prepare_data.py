@@ -15,6 +15,7 @@ Bricht ab, wenn ein Ereignistyp keiner Gruppe zugeordnet ist (config/ereignistyp
 import csv
 import gzip
 import json
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -38,6 +39,8 @@ WIW_NS = "https://wien-wo-es-war.acdh.oeaw.ac.at/ns"
 # Letzter Tag des Zeitraums; spätere Ereignisse aus dem Daten-Repo werden übergangen
 ENDE = "1938-12-31"
 ENDJAHR = int(ENDE[:4])
+# Gruppe für Ereignistypen, die noch nicht in config/ereignistypen.csv stehen
+AUFFANGGRUPPE = "sonstiges"
 
 # Typ für Ereignisse ohne eventName/@n (PLANUNG.md, Datenhinweise)
 TYP_OHNE_ANGABE = "Veranstaltung"
@@ -97,6 +100,8 @@ def lies_konfiguration():
             )
     gruppen.sort(key=lambda g: g["reihenfolge"])
     gruppen_ids = {g["id"] for g in gruppen}
+    if AUFFANGGRUPPE not in gruppen_ids:
+        sys.exit(f"config/ereignisgruppen.csv: Auffanggruppe „{AUFFANGGRUPPE}“ fehlt")
     typen = {}
     with open(CONFIG / "ereignistypen.csv", encoding="utf-8") as f:
         for row in csv.DictReader(f):
@@ -162,7 +167,9 @@ def ereignis_daten(ev, typen, urheber_von, fehlende_typen):
     en = ev.find("tei:eventName", NS)
     typ = (en.get("n") if en is not None else None) or TYP_OHNE_ANGABE
     if typ not in typen:
+        # unbekannte Typen nicht abbrechen lassen, sondern der Auffanggruppe zuordnen
         fehlende_typen[typ] += 1
+        typen[typ] = AUFFANGGRUPPE
     werke = []
     urheber = []
     for b in ev.xpath("tei:listBibl/tei:bibl[tei:title/@key]", namespaces=NS):
@@ -502,10 +509,16 @@ def main():
 
     if fehlende_typen:
         liste = "\n".join(f"  {t} ({n}×)" for t, n in fehlende_typen.most_common())
-        sys.exit(
-            "Ereignistypen ohne Gruppe – bitte in config/ereignistypen.csv ergänzen:\n"
-            + liste
+        print(
+            f"Warnung: Ereignistypen ohne Gruppe, vorläufig „{AUFFANGGRUPPE}“ zugeordnet"
+            " – bitte in config/ereignistypen.csv ergänzen:\n" + liste
         )
+        if os.environ.get("GITHUB_ACTIONS"):
+            for t, n in fehlende_typen.most_common():
+                print(
+                    f"::warning title=Neuer Ereignistyp::„{t}“ ({n}×) fehlt in "
+                    f"config/ereignistypen.csv, vorläufig „{AUFFANGGRUPPE}“"
+                )
 
     # Jahresdateien für den Kalender, jeweils mit den Namen der vorkommenden Entitäten
     for jahr, ereignisse in jahre.items():
