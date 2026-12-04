@@ -62,11 +62,6 @@ main:has(#how-to-cite)>.container> :has(> #how-to-cite) {
     color: #ffffff;
 }
 
-.ereignis-untertitel {
-    font-weight: normal;
-    font-size: 0.8em;
-}
-
 .ereignis-details {
     display: grid;
     grid-template-columns: max-content 1fr;

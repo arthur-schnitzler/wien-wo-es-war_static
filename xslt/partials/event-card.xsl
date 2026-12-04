@@ -95,23 +95,6 @@
         <xsl:sequence select="if ($b) then normalize-space(($b/tei:title[@type = 'main'], $b/tei:title)[1]) else $key"/>
     </xsl:function>
 
-    <!-- Werktitel, Untertitel nach dem ersten Punkt kleiner -->
-    <xsl:template name="wiw:werktitel-gesetzt">
-        <xsl:param name="titel" as="xs:string"/>
-        <xsl:choose>
-            <xsl:when test="contains($titel, '. ')">
-                <xsl:value-of select="substring-before($titel, '. ')"/>
-                <xsl:text>. </xsl:text>
-                <small class="ereignis-untertitel">
-                    <xsl:value-of select="substring-after($titel, '. ')"/>
-                </small>
-            </xsl:when>
-            <xsl:otherwise>
-                <xsl:value-of select="$titel"/>
-            </xsl:otherwise>
-        </xsl:choose>
-    </xsl:template>
-
     <!-- Ereignisgruppe und ihre Farbe -->
     <xsl:function name="wiw:gruppe" as="element()?">
         <xsl:param name="event" as="element(tei:event)"/>
@@ -172,14 +155,6 @@
                 </div>
                 <h3 class="h5 card-title ereignis-titel">
                     <xsl:choose>
-                        <!-- ein einzelnes Werk: dessen Titel -->
-                        <xsl:when test="count($werke) = 1">
-                            <a href="{$werke/tei:title/@key}.html">
-                                <xsl:call-template name="wiw:werktitel-gesetzt">
-                                    <xsl:with-param name="titel" select="wiw:werktitel($werke/tei:title/@key)"/>
-                                </xsl:call-template>
-                            </a>
-                        </xsl:when>
                         <xsl:when test="normalize-space(@wiw:titel)">
                             <xsl:value-of select="@wiw:titel"/>
                         </xsl:when>
@@ -289,29 +264,15 @@
         </xsl:if>
     </xsl:template>
 
-    <!--
-        Ein Werk: Der Titel steht schon in der Überschrift, die Zeile nennt nur die Urheber:innen.
-        Mehrere Werke: Liste mit Titel, Beziehung (Premiere, Lesung …) und Urheber:innen.
-    -->
+    <!-- Werke: Liste mit Titel, Beziehung (Premiere, Lesung …) und Urheber:innen -->
     <xsl:template name="wiw:zeile-werke">
         <xsl:param name="werke" as="element(tei:bibl)*"/>
         <xsl:choose>
-            <xsl:when test="count($werke) = 1">
-                <xsl:variable name="autoren" select="key('wiw:bibl', string($werke/tei:title/@key), $wiw:reg-bibl)/tei:author[@key]"/>
-                <xsl:if test="$autoren">
-                    <div class="ereignis-zeile">
-                        <dt>Von</dt>
-                        <dd>
-                            <xsl:call-template name="wiw:urheber">
-                                <xsl:with-param name="autoren" select="$autoren"/>
-                            </xsl:call-template>
-                        </dd>
-                    </div>
-                </xsl:if>
-            </xsl:when>
             <xsl:when test="$werke">
                 <div class="ereignis-zeile">
-                    <dt>Werke</dt>
+                    <dt>
+                        <xsl:value-of select="if (count($werke) = 1) then 'Werk' else 'Werke'"/>
+                    </dt>
                     <dd>
                         <ul class="list-unstyled mb-0">
                             <xsl:for-each select="$werke">
@@ -455,7 +416,7 @@
                 <xsl:value-of select="$label"/>
             </a>
         </xsl:for-each>
-        <!-- Theaterzettel des Tages für Burgtheater-Vorstellungen, wenn kein ANNO-Link vorhanden ist -->
+        <!-- Theaterzettel des Tages in ANNO für Burgtheater-Vorstellungen, wenn kein ANNO-Link vorhanden ist -->
         <xsl:if test="not($idnos[@subtype = 'anno'])
             and tei:listPlace//tei:placeName/@key = ('pmb14', 'pmb185621')
             and not(contains(@wiw:typ, 'robe'))">
@@ -465,7 +426,7 @@
             <a href="{$url}" target="_blank" rel="noopener" aria-describedby="extern"
                 class="uri-pill uri-generiert {wiw:uri-klasse('anno')}"
                 title="Theaterzettel des Tages in ANNO (nicht direkt verknüpft): {$url}">
-                <xsl:text>Theaterzettel des Tages</xsl:text>
+                <xsl:text>ANNO Theaterzettel</xsl:text>
             </a>
         </xsl:if>
     </xsl:template>
