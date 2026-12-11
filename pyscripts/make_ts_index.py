@@ -162,9 +162,12 @@ def importieren(docs):
             "name": name,
             "fields": SCHEMA_FELDER,
             "default_sorting_field": "datum",
+            
             "metadata": {
-                "description": "https://github.com/arthur-schnitzler/wien-wo-es-war_static"
-            },
+        "owners": ["Martin Anton Müller"],
+        "description": "https://github.com/arthur-schnitzler/wien-wo-es-war_static",
+        "service_ids": [29881], # Redmine-Service-Issue-ID
+    },
         }
     )
     fehler = 0
