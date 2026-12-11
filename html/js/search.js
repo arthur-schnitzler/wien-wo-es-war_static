@@ -5,12 +5,12 @@
 (function () {
   "use strict";
 
-  // ===== Konfiguration: Instanz und Search-only-Key (offene Frage 4 in PLANUNG.md) =====
+  // ===== Konfiguration: Instanz und Search-only-Key (nur Lesezugriff auf wien-wo-es-war) =====
   const TYPESENSE = {
     host: "typesense.acdh.oeaw.ac.at",
     port: 443,
     protocol: "https",
-    apiKey: "SEARCH_ONLY_KEY_EINTRAGEN",
+    apiKey: "oefQdHevONu5xFOzSO01QssNPxP8jwyd",
   };
   const COLLECTION = "wien-wo-es-war";
   // ========================================================================================
