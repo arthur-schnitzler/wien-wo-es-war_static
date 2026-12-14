@@ -29,49 +29,4 @@ Bewusst nicht aufgenommen: tmp-burgtheater (keine URL), insel (Platzhalter-Domai
     <item group="normdaten"><abbr>geonames</abbr></item>
 
     <!-- Subtypes aus den Daten, die upstream (noch) fehlen -->
-    <item>
-        <abbr>schnitzler-kino</abbr>
-        <caption>Schnitzler: Kino</caption>
-        <color>#B43C9C</color>
-    </item>
-    <item ana="multiple">
-        <abbr>schnitzler-mikrofilme</abbr>
-        <caption>Mikroverfilmung des Nachlasses</caption>
-        <color>#6e7b8b</color>
-    </item>
-    <item>
-        <abbr>oeml</abbr>
-        <caption>Oesterreichisches Musiklexikon</caption>
-        <color>#8A1538</color>
-    </item>
-    <item>
-        <abbr>imdb</abbr>
-        <caption>IMDb</caption>
-        <color>#F5C518</color>
-    </item>
-    <item>
-        <abbr>exemplar</abbr>
-        <caption>Digitalisat</caption>
-        <color>#5A5A5A</color>
-    </item>
-    <item>
-        <abbr>wiener-rundschau</abbr>
-        <caption>Wiener Rundschau</caption>
-        <color>#7A4E2D</color>
-    </item>
-    <item>
-        <abbr>tillich-briefe</abbr>
-        <caption>Tillich-Briefe</caption>
-        <color>#3B5B7A</color>
-    </item>
-    <item>
-        <abbr>freud</abbr>
-        <caption>Freud-Edition</caption>
-        <color>#4B3F72</color>
-    </item>
-    <item>
-        <abbr>gtrans</abbr>
-        <caption>German Translations</caption>
-        <color>#2E6F73</color>
-    </item>
 </list>

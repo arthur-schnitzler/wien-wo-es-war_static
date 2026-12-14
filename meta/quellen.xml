@@ -17,6 +17,11 @@
   <text>
     <body>
       <div>
+        <head>PMB – Personen der Moderne Basis</head>
+        <p>Alle Daten werden in der PMB zusammengeführt und gepflegt. <ref target="https://pmb.acdh.oeaw.ac.at">pmb.acdh.oeaw.ac.at</ref></p>
+      </div>
+
+      <div>
         <head>Burgtheater, Kulturerbe digital</head>
         <p>Historisches Verzeichnis aller Veranstaltungen im Burgtheater und den dazugehörigen Spielstätten. Übernommen sind die Ereignisse 1850–1945 und die gespielten Theaterstücke. <ref target="https://kulturerbe.burgtheater.at">kulturerbe.burgtheater.at</ref></p>
       </div>
@@ -37,9 +42,15 @@
         <p>Werkverzeichnis und Aufführungsdaten zu Johannes Brahms. <ref target="https://brahms-online.oeaw.ac.at">brahms-online.oeaw.ac.at</ref></p>
       </div>
       <div>
-        <head>PMB – Personen der Moderne Basis</head>
-        <p>Alle Daten werden in der PMB zusammengeführt und gepflegt. <ref target="https://pmb.acdh.oeaw.ac.at">pmb.acdh.oeaw.ac.at</ref></p>
-      </div>
+        <head>Hanslick Online</head>
+        <p>Werkverzeichnis und Aufführungsdaten zu Gustav Mahler. <ref target="https://hanslick.acdh.oeaw.ac.at/.">hanslick.acdh.oeaw.ac.at/.</ref></p>
+      <div>
+        <head>IbsenStage – The Ibsen Performance Database</head>
+        <p>IbsenStage is a database of all known performances of Ibsen's plays worldwide. It is a quantitative research tool that contains data on more than 20,000 productions of Ibsen's plays and provides an accessible online resource for researching the performances. IbsenStage is continously updated by the Centre for Ibsen studies at the University of Oslo, and continues to grow as historical and contemporary data are entered into the database. <ref target="https://ibsenstage.hf.uio.no/">ibsenstage.hf.uio.no/</ref></p>
+        </div>
+      <div>
+        <head>Anton Kuh – Vorträge in Wien</head>
+        <p>Eine Zusammenstellung der Vorträge, die Anton Kuh in Wien gehalten hat. Von Walter Schübler</p>
       <div>
         <head>Stadt Wien</head>
         <p>Für die räumliche Auswahl dient die Wiener Landesgrenze (Stadt Wien – data.wien.gv.at, CC BY 4.0).</p>
