@@ -101,6 +101,12 @@ def dokumente():
                 )
                 eintraege.append((rang, i, sub, label, url, klasse))
             eintraege.sort()
+            # Quellen wie im Kalenderfilter: alle URI-Subtypes außer Normdaten (Rang ab 4000)
+            quellen = []
+            for rang, _, sub, _, _, _ in eintraege:
+                name = uris[sub][0] if sub in uris else sub
+                if rang < 4000 and name not in quellen:
+                    quellen.append(name)
             anzahl = {}
             for x in eintraege:
                 anzahl[x[2]] = anzahl.get(x[2], 0) + 1
@@ -132,7 +138,7 @@ def dokumente():
                 "personen": namensliste((p[0] for p in e.get("personen", [])), namen),
                 "orte": namensliste(e.get("orte", []), namen),
                 "institutionen": namensliste(e.get("institutionen", []), namen),
-                "quellen": e.get("quellen", []),
+                "quellen": quellen,
                 "refs": refs,
                 "links": links,
             }
