@@ -120,6 +120,12 @@ ergänzt um xslt/list-of-relevant-uris-ergaenzungen.xml (dort stehen die Regeln)
         <textcolor>#000000</textcolor>
     </item>
     <item group="projekt">
+        <abbr>kraus-vorleser</abbr>
+        <caption>Kraus Vorleser</caption>
+        <color>#c85545</color>
+        <textcolor>#000000</textcolor>
+    </item>
+    <item group="projekt">
         <abbr>dritte-walpurgisnacht</abbr>
         <caption>Dritte Walpurgisnacht</caption>
         <color>#a21a17</color>
@@ -297,22 +303,6 @@ ergänzt um xslt/list-of-relevant-uris-ergaenzungen.xml (dort stehen die Regeln)
         <caption>geoNames</caption>
         <color>#363</color>
     </item>
-    <item type="print" group="projekt">
-        <abbr>schnitzler-cmif</abbr>
-        <caption>Gedruckte Briefwechsel</caption>
-        <color>#654321</color>
-    </item>
-    <item group="projekt">
-        <abbr>schnitzler-chronik-manuell</abbr>
-        <caption>Ergänzungen</caption>
-        <color>#AAAAFA</color>
-        <textcolor>#000000</textcolor>
-    </item>
-    <item group="projekt">
-        <abbr>schnitzler-kino</abbr>
-        <caption>Schnitzler: Kino</caption>
-        <color>#B43C9C</color>
-    </item>
     <item ana="multiple" group="projekt">
         <abbr>schnitzler-mikrofilme</abbr>
         <caption>Mikroverfilmung des Nachlasses</caption>
@@ -332,8 +322,9 @@ ergänzt um xslt/list-of-relevant-uris-ergaenzungen.xml (dort stehen die Regeln)
     </item>
     <item group="projekt">
         <abbr>exemplar</abbr>
-        <caption>Digitalisat</caption>
-        <color>#5A5A5A</color>
+        <caption>Link zum Werk</caption>
+        <color>#F5C518</color>
+        <textcolor>#000000</textcolor>
     </item>
     <item group="projekt">
         <abbr>wiener-rundschau</abbr>
@@ -354,5 +345,16 @@ ergänzt um xslt/list-of-relevant-uris-ergaenzungen.xml (dort stehen die Regeln)
         <abbr>gtrans</abbr>
         <caption>German Translations</caption>
         <color>#2E6F73</color>
+    </item>
+    <item type="print" group="projekt">
+        <abbr>schnitzler-cmif</abbr>
+        <caption>Gedruckte Briefwechsel</caption>
+        <color>#654321</color>
+    </item>
+    <item group="projekt">
+        <abbr>schnitzler-chronik-manuell</abbr>
+        <caption>Ergänzungen</caption>
+        <color>#AAAAFA</color>
+        <textcolor>#000000</textcolor>
     </item>
 </list>

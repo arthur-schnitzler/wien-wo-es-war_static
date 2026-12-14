@@ -47,15 +47,6 @@ TYP_OHNE_ANGABE = "Veranstaltung"
 
 # Positivliste der Sammlungen, die als „Quelle“ gezeigt werden (PLANUNG.md, Datenhinweise).
 # Schlüssel ist bibl[@type='collections']/@n, Wert die Kurzbezeichnung.
-QUELLEN = {
-    "84": "Burgtheater",
-    "122": "Spielplan Oper",
-    "44": "Schnitzler-Kultur",
-    "28": "Brahms online",
-    "120": "Kalbeck-Tagebücher",
-    "5": "Kraus-Rechtsakten",
-}
-
 # Datum am Ende von eventName, z. B. „, 1.1.1900“, „ 11.4.1891“, „, [4.?]10.1886“,
 # „, 13.5.–25.6.1922“, „, 5.3.1926–11.4.1926“, „, 3.–6.10.1926“, „, Februar 1886“
 MONATE = "Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"
@@ -194,11 +185,6 @@ def ereignis_daten(ev, typen, urheber_von, fehlende_typen):
         "personen": [
             [pn.get("key"), pn.getparent().get("role", "")]
             for pn in ev.iterfind("tei:listPerson/tei:person/tei:persName[@key]", NS)
-        ],
-        "quellen": [
-            QUELLEN[b.get("n")]
-            for b in ev.iterfind("tei:listBibl/tei:bibl[@type='collections']", NS)
-            if b.get("n") in QUELLEN
         ],
         "uris": [[i.get("subtype", ""), text(i)] for i in ev.iterfind("tei:idno", NS)],
     }
@@ -425,6 +411,11 @@ def lies_uri_liste():
     return liste
 
 
+def ist_normdaten(uri_liste, subtype):
+    """Normdaten (group="normdaten": PMB, GND, Wikidata …) sind keine Quelle eines Ereignisses."""
+    return subtype in uri_liste and uri_liste[subtype][1] >= 4000
+
+
 def schreibe_datengeber(jahre):
     """data/meta/datengeber.xml (aus dem Daten-Repo) -> data/indices/datengeber.xml.
 
@@ -602,6 +593,21 @@ def main():
     # Auswahllisten für die Kalenderfilter: Spielstätten, Institutionen, Quellen mit Anzahl
     alle = [d for e in jahre.values() for d in e]
     zaehle = lambda feld: Counter(k for d in alle for k in d.get(feld, []))
+    uri_liste = lies_uri_liste()
+    # Quellen: idno/@subtype der Ereignisse (je Ereignis einmal gezählt), ohne Normdaten,
+    # beschriftet nach xslt/list-of-relevant-uris.xml
+    quellen = Counter(
+        s
+        for d in alle
+        for s in {s for s, _ in d.get("uris", [])}
+        if s and not ist_normdaten(uri_liste, s)
+    )
+    unbekannt = sorted(s for s in quellen if s not in uri_liste)
+    if unbekannt:
+        print(
+            "Warnung: Quellen ohne Eintrag in list-of-relevant-uris.xml, Beschriftung = subtype "
+            "(in xslt/list-of-relevant-uris-ergaenzungen.xml ergänzen): " + ", ".join(unbekannt)
+        )
     schreibe_json(
         JS_DATA / "kalender" / "filter.json",
         {
@@ -610,12 +616,15 @@ def main():
                 [k, namen.get(k, k), n]
                 for k, n in zaehle("institutionen").most_common()
             ],
-            "quellen": [[q, n] for q, n in zaehle("quellen").most_common()],
+            "quellen": [
+                [q, uri_liste[q][0] if q in uri_liste else q, n]
+                for q, n in quellen.most_common()
+            ],
         },
     )
 
     # Beschriftung, Gruppe und Reihenfolge der URI-Links (Farben: css/farben.css)
-    schreibe_json(JS_DATA / "uris.json", lies_uri_liste())
+    schreibe_json(JS_DATA / "uris.json", uri_liste)
 
     # dieselbe Zuordnung als XML für die Stylesheets
     et_root = etree.Element("ereignistypen")

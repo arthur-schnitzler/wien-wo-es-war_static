@@ -213,7 +213,7 @@
 
     passtDetail(e, jd) {
       const z = this.zustand;
-      if (z.quelle && !(e.quellen || []).includes(z.quelle)) return false;
+      if (z.quelle && !(e.uris || []).some((u) => u[0] === z.quelle)) return false;
       if (z.ort && !(e.orte || []).includes(z.ort)) return false;
       if (z.institution && !(e.institutionen || []).includes(z.institution)) return false;
       const werke = (e.werke || []).map((w) => w[0]);
@@ -314,7 +314,10 @@
       }
       const g = p.get("gruppen");
       z.gruppen = g ? new Set(g.split(",").filter((id) => this.gIndex.has(id))) : null;
-      z.quelle = p.get("quelle") || "";
+      // quelle ist ein URI-Subtype (js-data/kalender/filter.json); ältere Links nennen die Beschriftung
+      const q = p.get("quelle") || "";
+      const qTreffer = this.filterDaten.quellen.find(([s, label]) => s === q || label === q);
+      z.quelle = qTreffer ? qTreffer[0] : "";
       Object.keys(ENTITAETEN).forEach((k) => { z[k] = /^pmb\d+$/.test(p.get(k) || "") ? p.get(k) : ""; });
     }
 
@@ -539,7 +542,7 @@
         class: "form-select form-select-sm", id: "kal-quelle",
         onchange: (e) => this.weiter({ quelle: e.target.value }),
       }, h("option", { value: "" }, "alle Quellen"),
-      this.filterDaten.quellen.map(([q, n]) => h("option", { value: q, selected: z.quelle === q }, q + " (" + n.toLocaleString("de-AT") + ")")));
+      this.filterDaten.quellen.map(([q, label, n]) => h("option", { value: q, selected: z.quelle === q }, label + " (" + n.toLocaleString("de-AT") + ")")));
 
       const orte = this.filterDaten.orte.filter((o) => o[2] >= 20 || o[0] === z.ort);
       const ort = h("select", {
