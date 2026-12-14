@@ -302,11 +302,35 @@ def anzeigetitel(d, namen):
     return d.get("titel") or d["typ"]
 
 
+MONATSNAMEN = MONATE.replace("Januar|", "").split("|")
+
+
+def datum_text(iso):
+    """1900-01-01 -> „1. Jänner 1900“ (wie wiw:datum in xslt/partials/datum.xsl)."""
+    d = date.fromisoformat(iso)
+    return f"{d.day}. {MONATSNAMEN[d.month - 1]} {d.year}"
+
+
+def zeitraum_text(d):
+    """Datum eines Ereignisses für die Entitätsanzeige (wie wiw:zeitraum bzw. die Ereigniskarte)."""
+    von = date.fromisoformat(d["datum"])
+    if d.get("unbestimmt"):
+        return f"{MONATSNAMEN[von.month - 1]} {von.year}, Tag nicht bekannt"
+    if "ende" not in d:
+        return datum_text(d["datum"])
+    bis = date.fromisoformat(d["ende"])
+    if von.year != bis.year:
+        return f"{datum_text(d['datum'])} – {datum_text(d['ende'])}"
+    if von.month != bis.month:
+        return f"{von.day}. {MONATSNAMEN[von.month - 1]} – {datum_text(d['ende'])}"
+    return f"{von.day}.–{datum_text(d['ende'])}"
+
+
 def schreibe_erwaehnungen(jahre, namen):
     """Ergänzt die Registerkopien in data/indices/ um die Ereignisse jeder Entität.
 
     Pro Entität ein <noteGrp type="ereignisse"> mit <note type="mentions" target="JJJJ-MM-TT.html#pmbNNNN"
-    corresp="JJJJ-MM-TT">Titel, Ort</note>; entfernt die listEvent der Register. So zeigt entities.xsl die
+    corresp="JJJJ-MM-TT">Datum: Titel, Ort</note>; entfernt die listEvent der Register. So zeigt entities.xsl die
     Ereignisse im Normalmodus an
     (ohne Suche über alle Ereignisse). Personen: beteiligt (subtype="beteiligt") oder Urheber:in
     eines aufgeführten Werks (subtype="urheber").
@@ -314,7 +338,8 @@ def schreibe_erwaehnungen(jahre, namen):
     erw = defaultdict(dict)  # key -> {event_id: (datum, text, subtype)}
     for ereignisse in jahre.values():
         for d in ereignisse:
-            titel = anzeigetitel(d, namen)
+            # der Titel ist konstruiert und ohne Datum; erst das Datum macht die Einträge unterscheidbar
+            titel = f"{zeitraum_text(d)}: {anzeigetitel(d, namen)}"
             ort = next((namen.get(o, "") for o in d.get("orte", [])), "")
             mit_ort = f"{titel}, {ort}" if ort else titel
             eintraege = (
