@@ -1,44 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Projektkopie von schnitzler-chronik-static/xslt/export/list-of-relevant-uris.xml.
-Abweichungen (sollen auch upstream übernommen werden, PLANUNG.md Abschnitt 6):
-* spielplan-oper wie in den Daten (upstream: spielplan-oper_1869–1945), gültige Farbe
-* burgtheater nur einmal
-* ergänzt: schnitzler-kino, schnitzler-mikrofilme, oeml, imdb, exemplar, wiener-rundschau,
-  tillich-briefe, freud, gtrans, wien-wo-es-war
-* @group (quelle, projekt, normdaten) legt die Reihenfolge auf den Ereigniskarten fest;
-  innerhalb einer Gruppe gilt die Dokumentreihenfolge. mam:idnosToLinks ignoriert @group.
-* textcolor, wo weiße Schrift auf der Farbe weniger als 4,5:1 Kontrast hätte
-Bewusst nicht aufgenommen: tmp-burgtheater (keine URL), insel (Platzhalter-Domain).
+<list>
+    <!--
+Erzeugt von check_entities_xsl.py, nicht von Hand bearbeiten.
+Quelle: schnitzler-chronik-static/xslt/export/list-of-relevant-uris.xml,
+ergänzt um xslt/list-of-relevant-uris-ergaenzungen.xml (dort stehen die Regeln).
 * If URIs are links to pdfs etc. an URL can be added.
 * The Attribute @ana="multiple" denotes if several Uris for the same item shall be displayed
 -->
-<list>
-    <item group="quelle">
-        <abbr>burgtheater</abbr>
-        <caption>Burgtheater</caption>
-        <color>#02305c</color>
-    </item>
-    <item group="quelle">
-        <abbr>spielplan-oper</abbr>
-        <caption>Spielplan Oper</caption>
-        <color>#1F7A55</color>
-    </item>
-    <item group="quelle">
-        <abbr>anno</abbr>
-        <caption>ANNO Theaterzettel</caption>
-        <color>#b7422f</color>
-    </item>
-    <item group="quelle">
-        <abbr>brahms-online</abbr>
-        <caption>Brahms online</caption>
-        <color>#00ACC1</color>
-        <textcolor>#000000</textcolor>
-    </item>
-    <item group="projekt">
-        <abbr>schnitzler-kultur</abbr>
-        <caption>Kulturveranstaltungen</caption>
-        <color>#6B4C5A</color>
-    </item>
     <item group="projekt">
         <abbr>schnitzler-briefe</abbr>
         <caption>Briefe mit Autorinnen und Autoren</caption>
@@ -69,6 +37,11 @@ Bewusst nicht aufgenommen: tmp-burgtheater (keine URL), insel (Platzhalter-Domai
         <abbr>wienerschnitzler</abbr>
         <caption>Wiener Schnitzler</caption>
         <color>#6F5106</color>
+    </item>
+    <item group="projekt">
+        <abbr>schnitzler-kultur</abbr>
+        <caption>Kulturveranstaltungen</caption>
+        <color>#6B4C5A</color>
     </item>
     <item group="projekt">
         <abbr>schnitzler-fischer</abbr>
@@ -193,6 +166,12 @@ Bewusst nicht aufgenommen: tmp-burgtheater (keine URL), insel (Platzhalter-Domai
         <caption>Hanslick online</caption>
         <color>#222fa8</color>
     </item>
+    <item group="quelle">
+        <abbr>brahms-online</abbr>
+        <caption>Brahms online</caption>
+        <color>#00ACC1</color>
+        <textcolor>#000000</textcolor>
+    </item>
     <item group="projekt">
         <abbr>schubert-digital</abbr>
         <caption>Schubert digital</caption>
@@ -201,7 +180,13 @@ Bewusst nicht aufgenommen: tmp-burgtheater (keine URL), insel (Platzhalter-Domai
     <item ana="multiple" group="projekt">
         <abbr>semantickraus</abbr>
         <caption>Semantic Kraus</caption>
-        <color>#7D3C98</color>
+        <color>#386A60</color>
+    </item>
+    <item group="projekt">
+        <abbr>ibsenstage</abbr>
+        <caption>IbsenStage</caption>
+        <color>#B56152</color>
+        <textcolor>#000000</textcolor>
     </item>
     <item group="projekt">
         <abbr>sturm</abbr>
@@ -261,6 +246,57 @@ Bewusst nicht aufgenommen: tmp-burgtheater (keine URL), insel (Platzhalter-Domai
         <caption>ÖBL</caption>
         <color>#a50021</color>
     </item>
+    <item group="normdaten">
+        <abbr>wikipedia</abbr>
+        <caption>Wikipedia</caption>
+        <color>#36c</color>
+    </item>
+    <item group="quelle">
+        <abbr>burgtheater</abbr>
+        <caption>Burgtheater</caption>
+        <color>#02305c</color>
+    </item>
+    <item group="quelle">
+        <abbr>spielplan-oper</abbr>
+        <caption>Spielplan Oper</caption>
+        <color>#37ab7a</color>
+        <textcolor>#000000</textcolor>
+    </item>
+    <item group="projekt">
+        <abbr>wien-wo-es-war</abbr>
+        <caption>Wien wo es war</caption>
+        <color>#734E25</color>
+    </item>
+    <item group="quelle">
+        <abbr>anno</abbr>
+        <caption>ANNO</caption>
+        <color>#b7422f</color>
+    </item>
+    <item group="quelle">
+        <abbr>anno-theaterzettel</abbr>
+        <caption>ANNO Theaterzettel</caption>
+        <color>#b7422f</color>
+    </item>
+    <item group="normdaten">
+        <abbr>wikidata</abbr>
+        <caption>Wikidata</caption>
+        <color>#0645ad</color>
+    </item>
+    <item group="normdaten">
+        <abbr>pmb</abbr>
+        <caption>PMB</caption>
+        <color>#9B5F98</color>
+    </item>
+    <item group="normdaten">
+        <abbr>gnd</abbr>
+        <caption>GND</caption>
+        <color>#006AB3</color>
+    </item>
+    <item group="normdaten">
+        <abbr>geonames</abbr>
+        <caption>geoNames</caption>
+        <color>#363</color>
+    </item>
     <item type="print" group="projekt">
         <abbr>schnitzler-cmif</abbr>
         <caption>Gedruckte Briefwechsel</caption>
@@ -318,35 +354,5 @@ Bewusst nicht aufgenommen: tmp-burgtheater (keine URL), insel (Platzhalter-Domai
         <abbr>gtrans</abbr>
         <caption>German Translations</caption>
         <color>#2E6F73</color>
-    </item>
-    <item group="projekt">
-        <abbr>wien-wo-es-war</abbr>
-        <caption>Wien, wo es war</caption>
-        <color>#976A37</color>
-    </item>
-    <item group="normdaten">
-        <abbr>pmb</abbr>
-        <caption>PMB</caption>
-        <color>#9B5F98</color>
-    </item>
-    <item group="normdaten">
-        <abbr>gnd</abbr>
-        <caption>GND</caption>
-        <color>#006AB3</color>
-    </item>
-    <item group="normdaten">
-        <abbr>wikidata</abbr>
-        <caption>Wikidata</caption>
-        <color>#0645ad</color>
-    </item>
-    <item group="normdaten">
-        <abbr>wikipedia</abbr>
-        <caption>Wikipedia</caption>
-        <color>#36c</color>
-    </item>
-    <item group="normdaten">
-        <abbr>geonames</abbr>
-        <caption>geoNames</caption>
-        <color>#363</color>
     </item>
 </list>
