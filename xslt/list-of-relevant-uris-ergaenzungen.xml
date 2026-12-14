@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Projektspezifische Ergänzungen zu list-of-relevant-uris.xml.
+
+Die Liste selbst kommt aus schnitzler-chronik-static/xslt/export/list-of-relevant-uris.xml;
+check_entities_xsl.py holt sie und schreibt xslt/list-of-relevant-uris.xml (nicht von Hand bearbeiten).
+
+Regeln beim Zusammenführen:
+* Ein item, dessen abbr upstream schon existiert, ergänzt den Upstream-Eintrag: seine Attribute und
+  Kindelemente überschreiben die gleichnamigen dort. Für bloße Attribute genügt also <item group="…"><abbr>…</abbr></item>.
+* Ein item, dessen abbr upstream fehlt, wird ans Ende angehängt. Sobald er upstream steht, kann er hier
+  weg (das Skript meldet das).
+* @group (quelle, projekt, normdaten) legt die Reihenfolge auf den Ereigniskarten fest; ohne Angabe
+  gilt projekt. Innerhalb einer Gruppe gilt die Dokumentreihenfolge. mam:idnosToLinks ignoriert @group.
+* textcolor wird auf #000000 gesetzt, wo weiße Schrift auf der Farbe unter 4,5:1 Kontrast hätte,
+  sofern hier keine textcolor angegeben ist.
+Bewusst nicht aufgenommen: tmp-burgtheater (keine URL), insel (Platzhalter-Domain).
+-->
+<list>
+    <!-- Gruppen; alle übrigen Einträge sind projekt -->
+    <item group="quelle"><abbr>burgtheater</abbr></item>
+    <item group="quelle"><abbr>spielplan-oper</abbr></item>
+    <item group="quelle"><abbr>anno</abbr></item>
+    <item group="quelle"><abbr>anno-theaterzettel</abbr></item>
+    <item group="quelle"><abbr>brahms-online</abbr></item>
+    <item group="normdaten"><abbr>pmb</abbr></item>
+    <item group="normdaten"><abbr>gnd</abbr></item>
+    <item group="normdaten"><abbr>wikidata</abbr></item>
+    <item group="normdaten"><abbr>wikipedia</abbr></item>
+    <item group="normdaten"><abbr>geonames</abbr></item>
+
+    <!-- Subtypes aus den Daten, die upstream (noch) fehlen -->
+    <item>
+        <abbr>schnitzler-kino</abbr>
+        <caption>Schnitzler: Kino</caption>
+        <color>#B43C9C</color>
+    </item>
+    <item ana="multiple">
+        <abbr>schnitzler-mikrofilme</abbr>
+        <caption>Mikroverfilmung des Nachlasses</caption>
+        <color>#6e7b8b</color>
+    </item>
+    <item>
+        <abbr>oeml</abbr>
+        <caption>Oesterreichisches Musiklexikon</caption>
+        <color>#8A1538</color>
+    </item>
+    <item>
+        <abbr>imdb</abbr>
+        <caption>IMDb</caption>
+        <color>#F5C518</color>
+    </item>
+    <item>
+        <abbr>exemplar</abbr>
+        <caption>Digitalisat</caption>
+        <color>#5A5A5A</color>
+    </item>
+    <item>
+        <abbr>wiener-rundschau</abbr>
+        <caption>Wiener Rundschau</caption>
+        <color>#7A4E2D</color>
+    </item>
+    <item>
+        <abbr>tillich-briefe</abbr>
+        <caption>Tillich-Briefe</caption>
+        <color>#3B5B7A</color>
+    </item>
+    <item>
+        <abbr>freud</abbr>
+        <caption>Freud-Edition</caption>
+        <color>#4B3F72</color>
+    </item>
+    <item>
+        <abbr>gtrans</abbr>
+        <caption>German Translations</caption>
+        <color>#2E6F73</color>
+    </item>
+</list>

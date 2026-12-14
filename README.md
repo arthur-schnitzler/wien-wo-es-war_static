@@ -48,7 +48,7 @@ dann http://localhost:8000/
 * `xslt/` – Stylesheets (XSLT 3.0, Saxon HE 9.9)
   * `tage.xsl` – Jahresübersicht, Jahres- und Tagesseiten, Weiterleitungen `pmbNNNN.html` → `JJJJ-MM-TT.html#pmbNNNN` (ein Durchlauf)
   * `partials/event-card.xsl` – Ereigniskarte; jede `idno` als Link
-  * `list-of-relevant-uris.xml` – Beschriftung, Farbe und Gruppe der URI-Links (Projektkopie, Abweichungen von `schnitzler-chronik-static` stehen im Kopfkommentar)
+  * `list-of-relevant-uris.xml` – Beschriftung, Farbe und Gruppe der URI-Links; erzeugt von `check_entities_xsl.py` aus `schnitzler-chronik-static/xslt/export/list-of-relevant-uris.xml` und den Projektergänzungen in `list-of-relevant-uris-ergaenzungen.xml` (Gruppen, fehlende Subtypes). Nicht von Hand bearbeiten.
   * `farben.xsl` – erzeugt `html/css/farben.css` (URI- und Gruppenfarben)
 * Register und Entitätsseiten (`listperson.xsl`, `listplace.xsl`, `listbibl.xsl`, `listorg.xsl`): Tabulator-Tabellen mit Spalte „Ereignisse“, Karte der Spielstätten; eine Seite `pmbNNNN.html` pro Entität mit dem Layout aus `schnitzler-chronik-static/xslt/export/entities.xsl`
   * `prepare_data.py` schreibt die Ereignisse jeder Entität als `note[@type='mentions']` in die Registerkopien unter `data/indices/`; `entities.xsl` zeigt sie im Normalmodus an

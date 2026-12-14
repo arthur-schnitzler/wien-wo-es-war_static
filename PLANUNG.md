@@ -192,7 +192,7 @@ GitHub Pages erlaubt laut Doku 1 GB pro Site (vor dem ersten Deploy prüfen). Ko
   - Eine generierte Theaterzettel-Tagesansicht für Burgtheater-Orte (wie in `entities.xsl`) gibt es nur, wenn kein `anno`-Link vorhanden ist.
 - „Link kopieren“ (Permalink `pmbNNNN.html`) und ein Zitiervorschlag.
 
-**Korrekturen an `list-of-relevant-uris.xml`** (in der Projektkopie; dieselben Korrekturen auch upstream in `schnitzler-chronik-static/xslt/export`):
+**Korrekturen an `list-of-relevant-uris.xml`** (upstream in `schnitzler-chronik-static/xslt/export`; was dort noch fehlt, steht in `xslt/list-of-relevant-uris-ergaenzungen.xml`, `check_entities_xsl.py` führt beides zusammen):
 - `spielplan-oper_1869–1945` (mit Halbgeviertstrich) → `spielplan-oper`. Sonst fehlen die Oper-Links bei 26.180 Ereignissen.
 - Die Farbe `#337ab7a` ist ungültig (7 Stellen). Die Pill wäre weiße Schrift ohne Hintergrund.
 - `burgtheater` steht zweimal in der Liste, das ergibt zwei Pills für denselben Link → auf einen Eintrag zusammenführen.
@@ -301,7 +301,7 @@ wien-wo-es-war_static/
 ├── xslt/
 │   ├── index.xsl  kalender.xsl  tage.xsl  search.xsl  meta.xsl  404.xsl
 │   ├── listperson.xsl  listplace.xsl  listbibl.xsl  listorg.xsl
-│   ├── list-of-relevant-uris.xml
+│   ├── list-of-relevant-uris.xml  list-of-relevant-uris-ergaenzungen.xml
 │   └── partials/  event-card.xsl  LOD-idnos.xsl  entities.xsl  entities-setup.xsl  params.xsl …
 └── html/  css/  js/calendar.js  js/search.js  js/entity-tabs.js  vendor/ …
 ```
