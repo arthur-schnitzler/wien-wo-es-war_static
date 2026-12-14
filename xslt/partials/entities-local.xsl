@@ -9,7 +9,9 @@
 -->
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tei="http://www.tei-c.org/ns/1.0"
-    xmlns:mam="whatever" exclude-result-prefixes="#all" version="3.0">
+    xmlns:mam="whatever" xmlns:map="http://www.w3.org/2005/xpath-functions/map"
+    xmlns:array="http://www.w3.org/2005/xpath-functions/array"
+    exclude-result-prefixes="#all" version="3.0">
 
     <xsl:import href="./entities.xsl"/>
 
@@ -59,4 +61,90 @@
             </div>
         </xsl:if>
     </xsl:template>
+
+    <!-- ===== Relationen zwischen Personen und Werken =====
+         Das Projekt hat keine relations.csv; die Urheberschaft steht in listbibl.xml als
+         tei:author/@key mit @role (PMB-Relationstyp als Slug). Daraus werden hier
+         rel-Einträge im Format von entities-setup.xsl erzeugt und dem Relationen-Index
+         hinzugefügt. So zeigt eine Person ihre Werke unter ›Relationen‹ und ein Werk
+         seine Urheber:innen (Bezeichnung der Gegenrichtung aus relations.json). -->
+
+    <!-- Rolle (Slug) → Relationsname wie in relations.json -->
+    <xsl:function name="mam:werk-rolle" as="xs:string">
+        <xsl:param name="role" as="xs:string?"/>
+        <xsl:choose>
+            <xsl:when test="not(normalize-space($role)) or $role = ('hat-geschaffen', 'author')">hat geschaffen</xsl:when>
+            <xsl:when test="$role = 'hat-geschaffen-vertonung'">hat vertont</xsl:when>
+            <xsl:when test="$role = 'hat-geschaffen-textgrundlage-von'">hat die Textvorlage geschaffen zu</xsl:when>
+            <xsl:when test="$role = 'hat-einen-beitrag-geschaffen-zu'">hat einen Beitrag geschaffen zu</xsl:when>
+            <xsl:when test="$role = ('hat-ubersetzt', 'translator')">hat übersetzt</xsl:when>
+            <xsl:when test="$role = ('hat-herausgegeben', 'editor')">hat herausgegeben</xsl:when>
+            <xsl:when test="$role = ('hat-illustriert', 'illustrator')">hat illustriert</xsl:when>
+            <xsl:when test="$role = 'hat-ein-vorwortnachwort-verfasst-zu'">hat ein Vorwort/Nachwort verfasst zu</xsl:when>
+            <xsl:when test="$role = 'hat-unter-pseudonym-geschrieben'">hat unter Pseudonym geschrieben</xsl:when>
+            <xsl:when test="$role = 'hat-unter-einem-kurzel-veroffentlicht'">hat unter einem Kürzel veröffentlicht</xsl:when>
+            <xsl:when test="$role = 'hat-anonym-veroffentlicht'">hat anonym veröffentlicht</xsl:when>
+            <xsl:otherwise>
+                <xsl:sequence select="replace($role, '-', ' ')"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:function>
+
+    <xsl:variable name="werk-relationen" as="element(rel)*">
+        <xsl:for-each select="$works//tei:bibl[starts-with(@xml:id, 'pmb')]">
+            <xsl:variable name="werk-id" select="mam:pmb-num(string(@xml:id))"/>
+            <xsl:variable name="titel" select="normalize-space((tei:title[@type = 'main'], tei:title)[1])"/>
+            <xsl:for-each select="tei:author">
+                <xsl:variable name="person-id"
+                    select="mam:pmb-num(mam:to-pmb(replace(string((@key, @ref)[1]), '^#', '')))"/>
+                <xsl:if test="matches($person-id, '^\d+$') and matches($werk-id, '^\d+$')">
+                    <rel type="{mam:werk-rolle(@role)}"
+                         src-id="{$person-id}" src-type="Person" src-name="{normalize-space(.)}"
+                         tgt-id="{$werk-id}" tgt-type="Werk" tgt-name="{$titel}"/>
+                </xsl:if>
+            </xsl:for-each>
+        </xsl:for-each>
+    </xsl:variable>
+
+    <!-- collect-relation-items wertet den Index nur aus, wenn $relations-lines nicht leer
+         ist; die Markierungszeile wird beim Aufbau von $relations-doc übersprungen. -->
+    <xsl:variable name="relations-lines" as="xs:string*" select="
+            (if ($relations-csv-raw) then
+                tokenize($relations-csv-raw, '\r?\n')[position() gt 1][normalize-space(.) != '']
+            else
+                (),
+            if (exists($werk-relationen)) then '#listbibl' else ())"/>
+
+    <xsl:variable name="relations-doc">
+        <relations>
+            <xsl:for-each select="$relations-lines[. != '#listbibl']">
+                <xsl:variable name="f" select="mam:split-csv-line(.)"/>
+                <xsl:if test="count($f) ge 17
+                              and matches($f[10], '^\d+$')
+                              and matches($f[16], '^\d+$')">
+                    <rel type="{$f[2]}"
+                         src-id="{$f[10]}" src-type="{$f[11]}" src-name="{$f[9]}"
+                         tgt-id="{$f[16]}" tgt-type="{$f[17]}" tgt-name="{$f[15]}"/>
+                </xsl:if>
+            </xsl:for-each>
+            <xsl:sequence select="$werk-relationen"/>
+        </relations>
+    </xsl:variable>
+
+    <!-- Vokabular aus relations.json, ergänzt um Rollen, die dort fehlen -->
+    <xsl:variable name="vocab-doc">
+        <vocab>
+            <xsl:if test="$vocab-raw">
+                <xsl:variable name="json" select="parse-json($vocab-raw)" as="map(*)"/>
+                <xsl:for-each select="map:keys($json)[matches(., '^[a-z]+relation$')]">
+                    <xsl:variable name="cls" select="."/>
+                    <xsl:for-each select="array:flatten($json($cls))[. instance of map(*)]">
+                        <entry class="{$cls}" name="{.?name}" reverse="{.?name_reverse}"/>
+                    </xsl:for-each>
+                </xsl:for-each>
+            </xsl:if>
+            <entry class="personworkrelation" name="hat die Textvorlage geschaffen zu"
+                reverse="nach einer Textvorlage von"/>
+        </vocab>
+    </xsl:variable>
 </xsl:stylesheet>
